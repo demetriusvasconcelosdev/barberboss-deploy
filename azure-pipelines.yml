@@ -1,0 +1,10 @@
+trigger:
+  - main
+pool:
+  vmImage: ubuntu-latest
+steps:
+  - task: UseDotNet@2
+    inputs:
+      version: 10.x
+  - script: dotnet build -c Release
+  - script: docker build -t barberboss:$(Build.BuildId) .
